@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Bem-vindo - Sistema de Medicamentos</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: #eaf6ff;
+        }
+
+        header {
+            background: #2b8fd6;
+            padding: 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .container {
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        h1 {
+            color: #2b8fd6;
+            margin-bottom: 40px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 18px 40px;
+            margin: 15px;
+            font-size: 18px;
+            text-decoration: none;
+            color: white;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-blue {
+            background: #2b8fd6;
+        }
+        .btn-blue:hover {
+            background: #1e6ea8;
+        }
+
+        .btn-green {
+            background: #35a872;
+        }
+        .btn-green:hover {
+            background: #2a875d;
+        }
+
+        .btn-red {
+            background: #d64545;
+        }
+        .btn-red:hover {
+            background: #a93636;
+        }
+
+        footer {
+            margin-top: 60px;
+            text-align: center;
+            color: #6b6b6b;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Sistema de Medicamentos</h1>
+</header>
+
+<div class="container">
+    <h1>O que deseja fazer?</h1>
+
+    <a href="cadastrar.html" class="btn btn-green">Cadastrar Medicamento</a>
+    <a href="atualizar.html" class="btn btn-blue">Atualizar Medicamento</a>
+    <a href="delete.html" class="btn btn-red">Deletar Medicamento</a>
+    <a href="listartodos.html" class="btn btn-blue">Listar Todos</a>
+    <a href="listarid.html" class="btn btn-green">Buscar por ID</a>
+</div>
+
+<footer>
+    Sistema CRUD de Medicamentos © 2025
+</footer>
+
+</body>
+</html>
+

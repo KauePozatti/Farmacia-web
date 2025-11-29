@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Listar Todos os Medicamentos</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eaf6ff;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: #2b8fd6;
+            padding: 15px;
+            text-align: center;
+            color: white;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            margin: 60px auto;
+            text-align: center;
+        }
+
+        h2 {
+            color: #2b8fd6;
+            margin-bottom: 30px;
+        }
+
+        button {
+            padding: 18px 40px;
+            font-size: 18px;
+            background: #35a872;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #2a875d;
+        }
+
+        .output {
+            margin-top: 30px;
+            text-align: left;
+            background: #f2fbff;
+            border-left: 4px solid #2b8fd6;
+            padding: 15px;
+            white-space: pre-wrap;
+            max-height: 500px;
+            overflow-y: auto;
+            border-radius: 8px;
+        }
+
+        .back-btn {
+            display: block;
+            margin-top: 30px;
+            text-align: center;
+            text-decoration: none;
+            padding: 12px;
+            background: #2b8fd6;
+            color: white;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .back-btn:hover {
+            background: #1e6ea8;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Listar Todos os Medicamentos</h1>
+</header>
+
+<div class="container">
+
+    <h2>Clique para carregar todos os medicamentos</h2>
+
+    <button onclick="listarTodos()">Carregar Medicamentos</button>
+
+    <div id="output" class="output"></div>
+
+    <a class="back-btn" href="principal.html">⬅ Voltar ao Menu</a>
+
+</div>
+
+<script>
+    const BASE_URL = "http://localhost:8080/produtos";
+
+    async function listarTodos() {
+        try {
+            const response = await fetch(`${BASE_URL}`);
+            if (!response.ok) {
+                document.getElementById("output").innerText = "Erro ao carregar medicamentos.";
+                return;
+            }
+
+            const dados = await response.json();
+
+            if (dados.length === 0) {
+                document.getElementById("output").innerText = "Nenhum medicamento cadastrado.";
+                return;
+            }
+
+            let resultado = "";
+            dados.forEach(prod => {
+                resultado += `ID: ${prod.id}\n`;
+                resultado += `Produto: ${prod.produto}\n`;
+                resultado += `Fabricante: ${prod.fabricante}\n`;
+                resultado += `Estoque: ${prod.estoque}\n`;
+                resultado += `Valor: R$ ${prod.valor}\n`;
+                resultado += `--------------------------\n`;
+            });
+
+            document.getElementById("output").innerText = resultado;
+
+        } catch (error) {
+            document.getElementById("output").innerText = "Erro ao carregar medicamentos: " + error;
+        }
+    }
+</script>
+
+</body>
+</html>

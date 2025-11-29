@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Deletar Medicamento</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eaf6ff;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: #d64545;
+            padding: 15px;
+            text-align: center;
+            color: white;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            margin: 40px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px #bcd7e6;
+        }
+
+        h2 {
+            color: #d64545;
+            text-align: center;
+        }
+
+        label {
+            font-weight: bold;
+            color: #2b8fd6;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            margin-bottom: 15px;
+            border: 1px solid #aacbe1;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #d64545;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #a93636;
+        }
+
+        .output {
+            margin-top: 20px;
+            background: #f2fbff;
+            border-left: 4px solid #d64545;
+            padding: 10px;
+            white-space: pre-wrap;
+        }
+
+        .back-btn {
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+            text-decoration: none;
+            padding: 12px;
+            background: #2b8fd6;
+            color: white;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .back-btn:hover {
+            background: #1e6ea8;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Deletar Medicamento</h1>
+</header>
+
+<div class="container">
+
+    <h2>Informe o ID para deletar</h2>
+
+    <label>ID do medicamento</label>
+    <input id="id" type="number" placeholder="Ex: 3">
+
+    <button onclick="deletar()">Deletar Medicamento</button>
+
+    <div id="output" class="output"></div>
+
+    <a class="back-btn" href="principal.html">⬅ Voltar ao Menu</a>
+
+</div>
+
+<script>
+    const BASE_URL = "http://localhost:8080/produtos";
+
+    async function deletar() {
+        const id = parseInt(document.getElementById("id").value);
+
+        if (isNaN(id)) {
+            document.getElementById("output").innerText = "Por favor, informe um ID válido.";
+            return;
+        }
+
+        const confirmacao = confirm(`Tem certeza que deseja deletar o medicamento com ID ${id}?`);
+        if (!confirmacao) {
+            document.getElementById("output").innerText = "Operação cancelada.";
+            return;
+        }
+
+        try {
+            // ⚡ Endpoint correto do backend
+            const response = await fetch(`${BASE_URL}/delete/${id}`, {
+                method: "DELETE"
+            });
+
+            if (response.status === 204 || response.ok) {
+                document.getElementById("output").innerText = `Medicamento ID ${id} deletado com sucesso!`;
+            } else {
+                const errorText = await response.text();
+                document.getElementById("output").innerText = `Erro ao deletar: ${errorText || "Medicamento não encontrado."}`;
+            }
+        } catch (error) {
+            document.getElementById("output").innerText = "Erro ao deletar: " + error;
+        }
+    }
+</script>
+
+</body>
+</html>
